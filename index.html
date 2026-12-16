@@ -4,300 +4,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#030712">
-  <title>Mohit Kumar Yadav | AI Portfolio</title>
-
+  <title>Mohit Kumar Yadav | Portfolio</title>
   <link rel="stylesheet" href="style.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-  <div class="background-glow glow-one"></div>
-  <div class="background-glow glow-two"></div>
-  <div class="tech-grid"></div>
-  <div class="particles"></div>
+<canvas id="particles"></canvas>
 
-  <header>
-    <nav class="navbar">
-      <a href="#home" class="logo">MOHIT<span>.</span></a>
+<header>
+  <a class="logo" href="#home">MOHIT<span>.</span></a>
+  <button id="menuBtn">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#assistant">AI Assistant</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="themeBtn">☀</button>
+</header>
 
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+<main>
+<section class="hero" id="home">
+  <div>
+    <p class="tag">WELCOME TO MY DIGITAL WORLD</p>
+    <h1>Mohit Kumar<br><span>Yadav.</span></h1>
+    <h2>I'm a Computer Science Student</h2>
+    <p>Learning technology, programming and building creative digital experiences.</p>
+    <a class="btn" href="#projects">Explore Projects ↗</a>
+    <a class="btn secondary" href="resume.html">My Resume ↓</a>
+  </div>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <div class="robot">
+    <div class="antenna"></div>
+    <div class="robot-head">
+      <div class="eyes"><i></i><i></i></div>
+      <div class="mouth"></div>
+    </div>
+    <div class="robot-body">
+      <div class="core"></div>
+    </div>
+    <p>MOHIT AI</p>
+  </div>
+</section>
 
-  <main>
+<section id="about">
+  <p class="tag">WHO AM I?</p>
+  <h2>About <span>Me</span></h2>
+  <div class="panel">
+    <h3>Hello, I'm Mohit Kumar Yadav.</h3>
+    <p>I am a first-year B.Sc. (Hons.) Computer Science student at Tribhuvan College, a centre of Nalanda University.</p>
+    <p>I am interested in technology, programming, artificial intelligence and web development.</p>
+    <p>My goal is to become a skilled software developer and build useful digital solutions.</p>
+  </div>
+</section>
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
+<section id="skills">
+  <p class="tag">MY LEARNING JOURNEY</p>
+  <h2>My <span>Skills</span></h2>
+  <div class="grid">
+    <div class="panel skill"><h3>HTML</h3><div class="bar"><i data-level="55"></i></div><small>55%</small></div>
+    <div class="panel skill"><h3>CSS</h3><div class="bar"><i data-level="45"></i></div><small>45%</small></div>
+    <div class="panel skill"><h3>JavaScript</h3><div class="bar"><i data-level="30"></i></div><small>30%</small></div>
+    <div class="panel skill"><h3>Git & GitHub</h3><div class="bar"><i data-level="35"></i></div><small>35%</small></div>
+  </div>
+</section>
 
-      <div class="hero-content">
-        <div class="status">
-          <span class="status-dot"></span>
-          AI SYSTEM ONLINE
-        </div>
+<section id="projects">
+  <p class="tag">MY WORK</p>
+  <h2>My <span>Projects</span></h2>
+  <div class="grid">
+    <div class="panel">
+      <h3>Personal Portfolio</h3>
+      <p>A personal website made with HTML, CSS and JavaScript.</p>
+      <a href="https://mohitkumaryadav78.github.io/mohit-portfolio/" target="_blank">View Project ↗</a>
+    </div>
+    <div class="panel">
+      <h3>More Projects Coming Soon</h3>
+      <p>I'm learning and building new projects step by step.</p>
+    </div>
+  </div>
+</section>
 
-        <p class="welcome">WELCOME TO MY DIGITAL WORLD</p>
+<section id="assistant">
+  <p class="tag">ASK ME ANYTHING</p>
+  <h2>Meet <span>Mohit AI</span></h2>
+  <div class="panel chat">
+    <div id="messages" class="messages">
+      <p class="bot">Hello! I'm Mohit's AI assistant. Ask me a question!</p>
+    </div>
+    <form id="chatForm">
+      <input id="question" placeholder="Ask any question..." required>
+      <button type="submit">➤</button>
+    </form>
+    <small id="chatStatus">AI backend connection needs setup.</small>
+  </div>
+</section>
 
-        <h1>Hi, I'm<br>
-          <span>Mohit Kumar Yadav</span>
-        </h1>
+<section id="contact">
+  <p class="tag">GET IN TOUCH</p>
+  <h2>Contact <span>Me</span></h2>
+  <form id="contactForm" class="panel contact">
+    <input name="name" placeholder="Your name" required>
+    <input name="email" type="email" placeholder="Your email" required>
+    <input name="subject" placeholder="Subject" required>
+    <textarea name="message" placeholder="Your message" required></textarea>
+    <button class="btn">Prepare Email ↗</button>
+    <small id="contactStatus">Your email app will open with your message.</small>
+  </form>
+</section>
+</main>
 
-        <h2>I'm a <span id="typing">Computer Science Student</span></h2>
+<footer>
+  <h3>MOHIT<span>.</span></h3>
+  <p>Designed by Mohit Kumar Yadav</p>
+  <p>© <span id="year"></span> All Rights Reserved.</p>
+</footer>
 
-        <p class="intro">
-          A curious mind exploring technology, programming and innovation.
-          Learning today, building tomorrow.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#about" class="btn">Discover Me</a>
-          <a href="#contact" class="btn btn-outline">Contact Me</a>
-        </div>
-
-        <div class="social-note">
-          <span>01</span> STUDENT · LEARNER · FUTURE DEVELOPER
-        </div>
-      </div>
-
-      <!-- AI ROBOT -->
-      <div class="robot-area">
-
-        <div class="robot-halo"></div>
-        <div class="robot-ring ring-one"></div>
-        <div class="robot-ring ring-two"></div>
-
-        <div class="robot">
-          <div class="robot-antenna">
-            <span></span>
-          </div>
-
-          <div class="robot-head">
-            <div class="robot-ear left-ear"></div>
-            <div class="robot-ear right-ear"></div>
-
-            <div class="robot-eyes">
-              <span></span>
-              <span></span>
-            </div>
-
-            <div class="robot-mouth"></div>
-          </div>
-
-          <div class="robot-neck"></div>
-
-          <div class="robot-body">
-            <div class="robot-core"></div>
-            <div class="robot-detail"></div>
-          </div>
-
-          <div class="robot-arm left-arm"></div>
-          <div class="robot-arm right-arm"></div>
-        </div>
-
-        <div class="orbit orbit-one">AI SYSTEM</div>
-        <div class="orbit orbit-two">MOHIT</div>
-        <div class="orbit orbit-three">ONLINE</div>
-
-        <div class="robot-caption">
-          <span class="status-dot"></span>
-          MOHIT'S AI ASSISTANT
-        </div>
-      </div>
-
-    </section>
-
-    <!-- AI INTRODUCTION -->
-    <section class="section ai-section" id="ai">
-      <p class="section-tag">MEET MY AI ASSISTANT</p>
-      <h2 class="section-title">Your Personal <span>AI Guide</span></h2>
-
-      <div class="ai-card">
-        <div class="ai-mini">
-          <div class="mini-head">
-            <div class="mini-eyes"><span></span><span></span></div>
-          </div>
-          <p>MOHIT AI</p>
-          <span class="status-dot"></span>
-        </div>
-
-        <div class="ai-message">
-          <span class="message-label">AI ASSISTANT SAYS:</span>
-          <p id="robotMessage">
-            Hello! Welcome to Mohit's portfolio. I am his AI assistant.
-            Click the button below and I will introduce him to you!
-          </p>
-
-          <div class="ai-buttons">
-            <button class="btn" id="speakBtn">▶ Meet Mohit</button>
-            <button class="btn btn-outline" id="stopBtn">■ Stop Voice</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <p class="section-tag">GET TO KNOW ME</p>
-      <h2 class="section-title">About <span>Me</span></h2>
-
-      <div class="about-card">
-        <h3>Who Am I?</h3>
-
-        <p>
-          Hello! My name is Mohit Kumar Yadav. I am a first-year
-          B.Sc. (Hons.) Computer Science student at Tribhuvan College,
-          a centre of Nalanda University.
-        </p>
-
-        <p>
-          I am passionate about technology, programming, artificial
-          intelligence and web development. I enjoy learning new things,
-          exploring ideas and improving my technical knowledge.
-        </p>
-
-        <p>
-          My goal is to become a skilled software developer and create
-          innovative digital solutions that can make a positive difference.
-        </p>
-
-        <div class="about-details">
-          <div><strong>NAME</strong><span>Mohit Kumar Yadav</span></div>
-          <div><strong>COURSE</strong><span>B.Sc. (Hons.) Computer Science</span></div>
-          <div><strong>YEAR</strong><span>First Year</span></div>
-          <div><strong>COLLEGE</strong><span>Tribhuvan College</span></div>
-          <div><strong>UNIVERSITY</strong><span>Nalanda University Centre</span></div>
-          <div><strong>INTEREST</strong><span>Technology & Programming</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section class="section" id="education">
-      <p class="section-tag">MY ACADEMIC JOURNEY</p>
-      <h2 class="section-title">My <span>Education</span></h2>
-
-      <div class="education-card">
-        <div class="education-icon">🎓</div>
-        <div>
-          <span class="education-year">CURRENT EDUCATION</span>
-          <h3>B.Sc. (Hons.) Computer Science</h3>
-          <p>Tribhuvan College</p>
-          <p>Centre of Nalanda University</p>
-          <span class="education-status">First Year Student</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <p class="section-tag">MY LEARNING JOURNEY</p>
-      <h2 class="section-title">My <span>Skills</span></h2>
-
-      <p class="section-description">
-        I am a beginner and continuously learning new technologies.
-      </p>
-
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon">🌐</div>
-          <h3>HTML</h3>
-          <p>Website structure</p>
-          <span>Currently Learning</span>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">🎨</div>
-          <h3>CSS</h3>
-          <p>Website styling and design</p>
-          <span>Currently Learning</span>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">⚡</div>
-          <h3>JavaScript</h3>
-          <p>Interactive websites</p>
-          <span>Currently Learning</span>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">💻</div>
-          <h3>Computer Science</h3>
-          <p>Programming and computing</p>
-          <span>Currently Learning</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <p class="section-tag">MY CREATIVE WORK</p>
-      <h2 class="section-title">My <span>Projects</span></h2>
-
-      <div class="projects-grid">
-        <div class="project-card">
-          <div class="project-number">01</div>
-          <h3>Personal AI Portfolio</h3>
-          <p>
-            A futuristic personal portfolio website with an animated
-            AI robot and interactive introduction.
-          </p>
-          <span class="project-label">HTML · CSS · JAVASCRIPT</span>
-        </div>
-
-        <div class="project-card">
-          <div class="project-number">02</div>
-          <h3>More Projects Coming Soon</h3>
-          <p>
-            I am learning new technologies and preparing to build
-            more creative and useful projects.
-          </p>
-          <span class="project-label">LEARNING IN PROGRESS</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <p class="section-tag">LET'S CONNECT</p>
-      <h2 class="section-title">Contact <span>Me</span></h2>
-
-      <div class="contact-card">
-        <div class="contact-symbol">✉</div>
-        <h3>Let's Create Something Amazing!</h3>
-        <p>
-          I am excited to learn, connect with people and explore
-          new opportunities in technology.
-        </p>
-
-        <a class="btn"
-           href="mailto:mohityadav787843@gmail.com">
-          Send Me an Email
-        </a>
-
-        <p class="email-address">mohityadav787843@gmail.com</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>Designed & Created by <span>Mohit Kumar Yadav</span></p>
-    <p>© 2026 | My Personal Portfolio</p>
-    <a href="#home">BACK TO TOP ↑</a>
-  </footer>
-
-  <script src="script.js"></script>
+<button id="topBtn">↑</button>
+<script src="script.js"></script>
 </body>
 </html>

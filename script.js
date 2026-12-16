@@ -1,101 +1,162 @@
 
-// MOBILE MENU
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+const $ = id => document.getElementById(id);
 
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
+$("year").textContent = new Date().getFullYear();
+
+// Dark and light mode
+$("themeBtn").onclick = () => {
+  document.body.classList.toggle("light");
+  localStorage.setItem(
+    "theme",
+    document.body.classList.contains("light") ? "light" : "dark"
+  );
+};
+
+if (localStorage.getItem("theme") === "light") {
+  document.body.classList.add("light");
+}
+
+// Mobile menu
+$("menuBtn").onclick = () => {
+  $("nav").classList.toggle("open");
+};
+
+document.querySelectorAll("nav a").forEach(link => {
+  link.onclick = () => $("nav").classList.remove("open");
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
+// Skill progress animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.width = entry.target.dataset.level + "%";
+      observer.unobserve(entry.target);
+    }
   });
 });
 
+document.querySelectorAll("[data-level]").forEach(bar => {
+  observer.observe(bar);
+});
 
-// ANIMATED HERO TEXT
-const words = [
-  "Computer Science Student",
-  "Future Developer",
-  "Technology Enthusiast",
-  "Creative Learner"
-];
+// Contact form
+$("contactForm").onsubmit = e => {
+  e.preventDefault();
 
-let wordIndex = 0;
-let letterIndex = 0;
-let deleting = false;
+  const data = new FormData(e.target);
+  const subject = encodeURIComponent(data.get("subject"));
+  const body = encodeURIComponent(
+    `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`
+  );
 
-const typing = document.getElementById("typing");
+  location.href =
+    `mailto:mohityadav787843@gmail.com?subject=${subject}&body=${body}`;
+};
 
-function typeEffect() {
-  const currentWord = words[wordIndex];
+// Chat assistant
+const messages = $("messages");
+const history = [];
 
-  if (deleting) {
-    letterIndex--;
-  } else {
-    letterIndex++;
-  }
-
-  typing.textContent = currentWord.substring(0, letterIndex);
-
-  let speed = deleting ? 45 : 90;
-
-  if (!deleting && letterIndex === currentWord.length) {
-    deleting = true;
-    speed = 1300;
-  } else if (deleting && letterIndex === 0) {
-    deleting = false;
-    wordIndex = (wordIndex + 1) % words.length;
-    speed = 400;
-  }
-
-  setTimeout(typeEffect, speed);
+function addMessage(text, type) {
+  const p = document.createElement("p");
+  p.className = type;
+  p.textContent = text;
+  messages.appendChild(p);
+  messages.scrollTop = messages.scrollHeight;
 }
 
-typeEffect();
+$("chatForm").onsubmit = async e => {
+  e.preventDefault();
 
+  const question = $("question").value.trim();
+  if (!question) return;
 
-// ROBOT INTRODUCTION
-const speakBtn = document.getElementById("speakBtn");
-const stopBtn = document.getElementById("stopBtn");
-const robotMessage = document.getElementById("robotMessage");
+  addMessage(question, "user");
+  history.push({ role: "user", content: question });
+  $("question").value = "";
 
-const introduction =
-  "Hello! Welcome to Mohit Kumar Yadav's portfolio. " +
-  "Mohit is a first year Bachelor of Science Honours Computer Science student " +
-  "at Tribhuvan College, a centre of Nalanda University. " +
-  "He is passionate about technology, programming, artificial intelligence " +
-  "and web development. He enjoys learning new things and exploring technology. " +
-  "His goal is to become a skilled software developer and create innovative " +
-  "digital solutions. Thank you for visiting his portfolio!";
+  try {
+    // Replace with your deployed backend URL.
+    const API_BASE = "";
 
-speakBtn.addEventListener("click", () => {
+    if (!API_BASE) throw new Error("AI backend is not connected");
 
-  robotMessage.textContent = introduction;
+    const response = await fetch(`${API_BASE}/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history.slice(-12) })
+    });
 
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
+    if (!response.ok) throw new Error("AI service error");
 
-    const speech = new SpeechSynthesisUtterance(introduction);
+    const data = await response.json();
+    addMessage(data.answer, "bot");
+    history.push({ role: "assistant", content: data.answer });
 
-    speech.lang = "en-IN";
-    speech.rate = 0.9;
-    speech.pitch = 1.05;
-    speech.volume = 1;
-
-    window.speechSynthesis.speak(speech);
-  } else {
-    robotMessage.textContent =
-      "Your browser does not support voice playback. " + introduction;
+  } catch (error) {
+    addMessage(
+      "AI backend is not connected yet. Please complete the backend setup to enable live answers.",
+      "bot"
+    );
   }
-});
+};
 
-stopBtn.addEventListener("click", () => {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
+// Animated background
+const canvas = $("particles");
+const ctx = canvas.getContext("2d");
+let points = [];
 
-  robotMessage.textContent =
-    "Voice stopped. Click Meet Mohit whenever you want to hear my introduction again.";
-});
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  points = Array.from({ length: 55 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - .5) * .5,
+    vy: (Math.random() - .5) * .5
+  }));
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  points.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+    ctx.fillStyle = "#36b9ff";
+    ctx.fillRect(p.x, p.y, 2, 2);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+resize();
+window.addEventListener("resize", resize);
+animate();
+
+// Back to top
+window.onscroll = () => {
+  $("topBtn").style.display =
+    window.scrollY > 400 ? "block" : "none";
+};
+
+$("topBtn").onclick = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+// Custom cursor effect on desktop
+if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  const cursor = document.createElement("div");
+  cursor.className = "custom-cursor";
+  document.body.appendChild(cursor);
+
+  document.addEventListener("mousemove", e => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+  });
+}
